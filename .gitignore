@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+traintriage-report.html
+traintriage-report.json
+demo-report.html
+demo-report.json
