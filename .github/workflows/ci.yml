@@ -17,4 +17,7 @@ jobs:
       - run: ruff check .
       - run: pytest -q
       - run: python examples/make_demo.py
-      - run: traintriage examples/churn_demo.csv --target churned --group customer_id --time prediction_time --available-at refund_issued:refund_time --output demo-report.html --json demo-report.json --fail-on-high; test $? -eq 1
+      - run: |
+          exit_code=0
+          traintriage examples/churn_demo.csv --target churned --group customer_id --time prediction_time --available-at refund_issued:refund_time --output demo-report.html --json demo-report.json --fail-on-high || exit_code=$?
+          test "$exit_code" -eq 1
